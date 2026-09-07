@@ -1,0 +1,52 @@
+# Java / Maven
+backend/target/
+backend/.mvn/wrapper/maven-wrapper.jar
+*.class
+*.log
+hs_err_pid*
+replay_pid*
+
+# Spring Boot local data
+backend/data/
+*.mv.db
+*.trace.db
+
+# Node / React
+frontend/node_modules/
+frontend/dist/
+frontend/dev-dist/
+frontend/.vite/
+frontend/coverage/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment files
+.env
+.env.local
+.env.*.local
+*.env
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+.settings/
+.classpath
+.project
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# PWA generated
+frontend/public/sw.js
+frontend/public/workbox-*.js
+frontend/public/manifest.webmanifest
+
+# Local docs / temp
+tmp/
+temp/
