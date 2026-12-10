@@ -12,3 +12,7 @@ spring:
   h2:
     console:
       enabled: false
+
+server:
+  # Detras del proxy inverso HTTPS: respeta X-Forwarded-* (Swagger genera URLs https)
+  forward-headers-strategy: framework
