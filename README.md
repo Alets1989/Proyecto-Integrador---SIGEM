@@ -85,7 +85,7 @@ La aplicación queda disponible en `http://localhost:5173` y el proxy de Vite re
 ### MySQL con Docker (opcional)
 
 ```bash
-docker compose up -d
+docker compose -f docker-compose.dev.yml up -d
 cd backend
 ./mvnw spring-boot:run -Dspring-boot.run.profiles=mysql
 ```
