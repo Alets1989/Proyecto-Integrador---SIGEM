@@ -34,6 +34,8 @@ export default defineConfig({
       },
       workbox: {
         navigateFallback: '/index.html',
+        // Swagger y la API no deben resolverse con el index.html de la PWA
+        navigateFallbackDenylist: [/^\/api/, /^\/swagger-ui/, /^\/v3\/api-docs/],
         globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2}'],
         runtimeCaching: [
           {
