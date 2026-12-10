@@ -1,3 +1,5 @@
+# Solo para desarrollo local: MySQL en tu PC (docker compose -f docker-compose.dev.yml up -d).
+# El despliegue en el EC2 usa docker-compose.yml.
 services:
   mysql:
     image: mysql:8.4

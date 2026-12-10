@@ -1,0 +1,51 @@
+# SIGEM - despliegue con Docker Compose.
+# El mismo archivo sirve para "test" y "prod": cada entorno usa su propio .env
+# (credencial de Jenkins) con APP_ENV, la base de datos y los secretos.
+#
+# Ningún contenedor publica puertos en el host:
+#   - El frontend (Nginx) se une a "proxy-net", donde el proxy inverso con HTTPS
+#     lo alcanza por su nombre (sigem-<entorno>-frontend:80).
+#   - El backend se une a "db-net" para llegar a la MySQL compartida de los 3 proyectos.
+#   - "app" es privada de este proyecto: frontend <-> backend (proxy de /api).
+#
+# Las redes externas se crean una sola vez en el EC2:
+#   docker network create proxy-net
+#   docker network create db-net
+services:
+  backend:
+    build: ./backend
+    image: sigem-backend:${APP_ENV:?Define APP_ENV (test o prod)}
+    container_name: sigem-${APP_ENV}-backend
+    restart: unless-stopped
+    environment:
+      SPRING_PROFILES_ACTIVE: mysql
+      DB_HOST: ${DB_HOST}
+      DB_PORT: ${DB_PORT:-3306}
+      DB_NAME: ${DB_NAME}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_EXPIRATION_MS: ${JWT_EXPIRATION_MS}
+      CORS_ORIGINS: ${CORS_ORIGINS}
+    networks:
+      - app
+      - db-net
+
+  frontend:
+    build: ./frontend
+    image: sigem-frontend:${APP_ENV}
+    container_name: sigem-${APP_ENV}-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    networks:
+      - app
+      - proxy-net
+
+networks:
+  app:
+    driver: bridge
+  proxy-net:
+    external: true
+  db-net:
+    external: true
