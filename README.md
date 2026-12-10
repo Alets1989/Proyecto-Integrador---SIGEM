@@ -156,6 +156,17 @@ main (carga inicial)
 
 Las ramas `feature/*` se integraron a `develop` mediante merges `--no-ff` que representan los pull requests. `main` permanece con la carga inicial y `prod` contiene la versión liberada.
 
+## Despliegue compartido en EC2
+
+Las versiones de test y prod se publican bajo un único dominio HTTPS. El proxy compartido elimina el prefijo del entorno y reenvía la solicitud al frontend correspondiente:
+
+| Entorno | URL |
+| --- | --- |
+| Test | `https://elias-mb.duckdns.org/sigem-test/` |
+| Producción | `https://elias-mb.duckdns.org/sigem/` |
+
+El build del frontend usa `APP_ENV` para configurar React Router, los recursos, la API y el alcance de la PWA. Las credenciales de entorno de Jenkins deben permitir el origen `https://elias-mb.duckdns.org` (sin incluir una ruta).
+
 ## Documentación
 
 - [Propuesta y análisis de requisitos](docs/propuesta.md)
