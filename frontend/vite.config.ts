@@ -2,7 +2,20 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 
+const appEnv = process.env.APP_ENV
+const appBasePath = process.env.VITE_BASE_PATH || ({
+  test: '/sigem-test/',
+  prod: '/sigem/',
+}[appEnv] || '/')
+const appPath = appBasePath.replace(/\/+$/, '')
+const escapeRegex = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+const routePattern = (route: string) => new RegExp(`^${escapeRegex(`${appPath}/${route}`)}`)
+const apiDataPattern = new RegExp(
+  `^${escapeRegex(`${appPath}/api`)}/(catalogs|equipment)`,
+)
+
 export default defineConfig({
+  base: appBasePath,
   plugins: [
     react(),
     VitePWA({
@@ -16,8 +29,8 @@ export default defineConfig({
         background_color: '#f8fafc',
         display: 'standalone',
         orientation: 'portrait-primary',
-        start_url: '/',
-        scope: '/',
+        start_url: appBasePath,
+        scope: appBasePath,
         icons: [
           {
             src: 'icon-192.png',
@@ -33,13 +46,17 @@ export default defineConfig({
         ]
       },
       workbox: {
-        navigateFallback: '/index.html',
+        navigateFallback: `${appBasePath}index.html`,
         // Swagger y la API no deben resolverse con el index.html de la PWA
-        navigateFallbackDenylist: [/^\/api/, /^\/swagger-ui/, /^\/v3\/api-docs/],
+        navigateFallbackDenylist: [
+          routePattern('api'),
+          routePattern('swagger-ui'),
+          routePattern('v3/api-docs'),
+        ],
         globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2}'],
         runtimeCaching: [
           {
-            urlPattern: /\/api\/(catalogs|equipment)/,
+            urlPattern: apiDataPattern,
             handler: 'NetworkFirst',
             options: {
               cacheName: 'sigem-catalogs',
