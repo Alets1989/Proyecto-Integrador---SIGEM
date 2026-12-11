@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Navigate, useLocation, useNavigate } from 'react-router-dom'
-import { ArrowRight, CheckCircle2, Eye, EyeOff, Lock, Mail, ShieldCheck, Sparkles, Wrench } from 'lucide-react'
+import { ArrowRight, Eye, EyeOff, Lock, Mail, Wrench } from 'lucide-react'
 import { toast } from 'sonner'
 import { useAuth } from '../context/AuthContext'
 import { errorMessage } from '../lib/api'
@@ -11,13 +11,6 @@ const demoAccounts = [
   { role: 'Coordinador', email: 'coordinador@sigem.local', password: 'Coord123!', tone: 'from-sky-500 to-sky-700' },
   { role: 'Tecnico', email: 'tecnico@sigem.local', password: 'Tecnico123!', tone: 'from-cyan-500 to-cyan-700' },
   { role: 'Solicitante', email: 'solicitante@sigem.local', password: 'Solicita123!', tone: 'from-slate-500 to-slate-700' }
-]
-
-const features = [
-  'Registro y seguimiento de solicitudes de mantenimiento',
-  'Asignacion de tecnicos y control de ordenes de trabajo',
-  'Inventario de equipos, ubicaciones y catalogos',
-  'Panel con indicadores, graficas y auditoria'
 ]
 
 export default function LoginPage() {
@@ -55,46 +48,9 @@ export default function LoginPage() {
 
   return (
     <div className="flex min-h-screen bg-slate-950">
-      <div className="relative hidden w-1/2 flex-col justify-between overflow-hidden bg-slate-950 p-10 lg:flex xl:p-14">
+      <div className="relative hidden min-h-screen w-1/2 shrink-0 flex-col justify-between overflow-hidden bg-slate-950 p-10 lg:flex xl:p-14">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(16,185,129,0.18),transparent_45%),radial-gradient(circle_at_bottom_right,rgba(59,130,246,0.16),transparent_45%)]" />
         <div className="absolute -left-24 top-24 h-72 w-72 rounded-full bg-brand-500/10 blur-3xl" />
-
-        <div className="relative flex items-center gap-3">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-400 to-brand-700 text-white shadow-lg">
-            <Wrench className="h-6 w-6" />
-          </div>
-          <div>
-            <p className="text-xl font-extrabold tracking-tight text-white">SIGEM</p>
-            <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-slate-400">Sistema Integral de Gestion</p>
-          </div>
-        </div>
-
-        <div className="relative max-w-lg">
-          <span className="inline-flex items-center gap-2 rounded-full border border-brand-400/30 bg-brand-400/10 px-3 py-1 text-xs font-semibold text-brand-300">
-            <Sparkles className="h-3.5 w-3.5" />
-            Gestion de mantenimiento centralizada
-          </span>
-          <h1 className="mt-5 text-4xl font-extrabold leading-tight tracking-tight text-white xl:text-5xl">
-            Mantenimiento organizado, <span className="text-brand-400">operaciones sin pausas.</span>
-          </h1>
-          <p className="mt-4 text-sm leading-relaxed text-slate-400">
-            Administra solicitudes, asignaciones, ordenes de trabajo y equipos desde una sola plataforma con control de acceso por roles.
-          </p>
-
-          <ul className="mt-8 space-y-3">
-            {features.map((feature) => (
-              <li key={feature} className="flex items-start gap-3 text-sm text-slate-300">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-400" />
-                {feature}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="relative flex items-center gap-2 text-[11px] text-slate-500">
-          <ShieldCheck className="h-4 w-4 text-brand-500" />
-          Acceso protegido con autenticacion JWT, BCrypt y control de permisos.
-        </div>
       </div>
 
       <div className="flex flex-1 items-center justify-center bg-slate-100 px-5 py-10 sm:px-8">
